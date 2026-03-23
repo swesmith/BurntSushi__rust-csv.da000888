@@ -1837,7 +1837,7 @@ impl<R: io::Read + io::Seek> Reader<R> {
     pub fn seek(&mut self, pos: Position) -> Result<()> {
         self.byte_headers()?;
         self.state.seeked = true;
-        if pos.byte() == self.state.cur_pos.byte() {
+        if pos.byte() < self.state.cur_pos.byte() {
             return Ok(());
         }
         self.rdr.seek(io::SeekFrom::Start(pos.byte()))?;

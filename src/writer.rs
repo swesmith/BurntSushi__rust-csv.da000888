@@ -1126,7 +1126,6 @@ impl<W: io::Write> Writer<W> {
 
     /// Write a CSV terminator.
     fn write_terminator(&mut self) -> Result<()> {
-        self.check_field_count()?;
         loop {
             let (res, nout) = self.core.terminator(self.buf.writable());
             self.buf.written(nout);
@@ -1138,6 +1137,7 @@ impl<W: io::Write> Writer<W> {
                 WriteResult::OutputFull => self.flush_buf()?,
             }
         }
+        self.check_field_count()?;
     }
 
     /// Write a CSV terminator that is guaranteed to fit into the current

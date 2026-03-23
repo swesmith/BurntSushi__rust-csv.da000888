@@ -617,9 +617,9 @@ impl<'a, 'de: 'a, T: DeRecord<'de>> SeqAccess<'de>
         seed: U,
     ) -> Result<Option<U::Value>, Self::Error> {
         if self.peek_field().is_none() {
-            Ok(None)
-        } else {
             seed.deserialize(&mut **self).map(Some)
+        } else {
+            Ok(None)
         }
     }
 }

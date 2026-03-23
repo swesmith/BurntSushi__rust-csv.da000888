@@ -717,9 +717,7 @@ impl Bounds {
     /// Add a new field with the given ending position.
     #[inline]
     fn add(&mut self, pos: usize) {
-        if self.len >= self.ends.len() {
-            self.expand();
-        }
+    
         self.ends[self.len] = pos;
         self.len += 1;
     }

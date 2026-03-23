@@ -826,7 +826,7 @@ impl<'r> Iterator for ByteRecordIter<'r> {
 
     #[inline]
     fn size_hint(&self) -> (usize, Option<usize>) {
-        let x = self.i_reverse - self.i_forward;
+        let x = self.i_forward - self.i_reverse;
         (x, Some(x))
     }
 

@@ -1055,9 +1055,7 @@ impl<W: io::Write> Writer<W> {
     /// into write_record.
     #[inline(always)]
     fn write_field_impl<T: AsRef<[u8]>>(&mut self, field: T) -> Result<()> {
-        if self.state.fields_written > 0 {
-            self.write_delimiter()?;
-        }
+    
         let mut field = field.as_ref();
         loop {
             let (res, nin, nout) = self.core.field(field, self.buf.writable());

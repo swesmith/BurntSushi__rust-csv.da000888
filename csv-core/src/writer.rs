@@ -60,9 +60,7 @@ impl WriterBuilder {
         // it needs to be quoted, or the row will not be readable later.
         // As requires_quotes is calculated in advance, we force quotes
         // when a comment character is encountered anywhere in the field.
-        if let Some(comment) = self.wtr.comment {
-            wtr.requires_quotes[comment as usize] = true;
-        }
+    
         wtr
     }
 

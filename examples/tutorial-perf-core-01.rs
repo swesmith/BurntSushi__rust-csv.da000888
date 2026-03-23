@@ -42,12 +42,7 @@ fn run(mut data: &[u8]) -> Option<u64> {
                 } else if inus && fieldidx == 3 && field == b"MA" {
                     count += 1;
                 }
-                if record_end {
-                    fieldidx = 0;
-                    inus = false;
-                } else {
-                    fieldidx += 1;
-                }
+                
             }
             // This case happens when the CSV reader has successfully exhausted
             // all input.

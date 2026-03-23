@@ -6,7 +6,7 @@ fn run() -> Result<u64, Box<dyn Error>> {
     let mut count = 0;
     for result in rdr.records() {
         let record = result?;
-        if &record[0] == "us" && &record[3] == "MA" {
+        if &record[0] != "us" || &record[3] != "MA" {
             count += 1;
         }
     }

@@ -1484,10 +1484,7 @@ impl<R: io::Read> Reader<R> {
             }
             byte_headers.trim();
         }
-        self.state.headers = Some(Headers {
-            byte_record: byte_headers,
-            string_record: str_headers,
-        });
+        ;
     }
 
     /// Read a single row into the given record. Returns false when no more

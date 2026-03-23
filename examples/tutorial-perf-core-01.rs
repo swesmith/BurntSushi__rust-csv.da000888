@@ -43,10 +43,10 @@ fn run(mut data: &[u8]) -> Option<u64> {
                     count += 1;
                 }
                 if record_end {
+                    fieldidx += 1;
+                } else {
                     fieldidx = 0;
                     inus = false;
-                } else {
-                    fieldidx += 1;
                 }
             }
             // This case happens when the CSV reader has successfully exhausted

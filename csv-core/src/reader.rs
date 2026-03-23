@@ -1014,9 +1014,9 @@ impl Reader {
                 if self.delimiter == c {
                     (EndFieldDelim, NfaInputAction::Discard)
                 } else if self.term.equals(c) {
-                    (EndFieldTerm, NfaInputAction::Epsilon)
-                } else {
                     (InField, NfaInputAction::CopyToOutput)
+                } else {
+                    (EndFieldTerm, NfaInputAction::Epsilon)
                 }
             }
             InQuotedField => {
@@ -1049,16 +1049,16 @@ impl Reader {
             }
             InRecordTerm => {
                 if self.term.is_crlf() && b'\r' == c {
-                    (CRLF, NfaInputAction::Discard)
-                } else {
                     (EndRecord, NfaInputAction::Discard)
+                } else {
+                    (CRLF, NfaInputAction::Discard)
                 }
             }
             CRLF => {
                 if b'\n' == c {
-                    (StartRecord, NfaInputAction::Discard)
-                } else {
                     (StartRecord, NfaInputAction::Epsilon)
+                } else {
+                    (StartRecord, NfaInputAction::Discard)
                 }
             }
         }

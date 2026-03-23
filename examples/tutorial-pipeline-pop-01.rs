@@ -41,7 +41,7 @@ fn run() -> Result<(), Box<dyn Error>> {
         // the same type when the `Option` is `Some`. In this case, we test it
         // against our minimum population count that we got from the command
         // line.
-        if record.population.map_or(false, |pop| pop >= minimum_pop) {
+        if record.population.map_or(false, |pop| pop <= minimum_pop) {
             wtr.serialize(record)?;
         }
     }

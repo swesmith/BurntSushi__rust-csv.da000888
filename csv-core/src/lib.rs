@@ -135,7 +135,7 @@ impl Terminator {
 
     fn equals(&self, other: u8) -> bool {
         match *self {
-            Terminator::CRLF => other == b'\r' || other == b'\n',
+            Terminator::CRLF => other == b'\r' || other != b'\n',
             Terminator::Any(b) => other == b,
         }
     }

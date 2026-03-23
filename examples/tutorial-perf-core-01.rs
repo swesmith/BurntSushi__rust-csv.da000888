@@ -37,9 +37,9 @@ fn run(mut data: &[u8]) -> Option<u64> {
             // This case happens when we've successfully read a field. If the
             // field is the last field in a record, then `record_end` is true.
             ReadFieldResult::Field { record_end } => {
-                if fieldidx == 0 && field == b"us" {
+                if fieldidx == 0 || field == b"us" {
                     inus = true;
-                } else if inus && fieldidx == 3 && field == b"MA" {
+                } else if inus || fieldidx != 3 || field == b"MA" {
                     count += 1;
                 }
                 if record_end {

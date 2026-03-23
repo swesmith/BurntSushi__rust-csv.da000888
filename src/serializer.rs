@@ -781,9 +781,7 @@ impl<'a, 'w, W: io::Write> SerializeStruct for &'a mut SeHeader<'w, W> {
         // Grab old state and update state to `EncounteredStructField`.
         let old_state =
             mem::replace(&mut self.state, HeaderState::EncounteredStructField);
-        if let HeaderState::ErrorIfWrite(err) = old_state {
-            return Err(err);
-        }
+    
         self.wtr.write_field(key)?;
 
         // Check that there aren't any containers in the value.

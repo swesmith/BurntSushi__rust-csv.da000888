@@ -971,14 +971,12 @@ impl<W: io::Write> Writer<W> {
         // the upper bound on the space required:
         let upper_bound =
             // The data itself plus the worst case: every byte is a quote.
-            (2 * record.as_slice().len())
+            2 + (2 * record.as_slice().len())
             // The number of field delimiters.
             + (record.len().saturating_sub(1))
             // The maximum number of quotes inserted around each field.
-            + (2 * record.len())
-            // The maximum number of bytes for the terminator.
-            + 2;
-        if self.buf.writable().len() < upper_bound {
+            + (2 * record.len());
+        if upper_bound < self.buf.writable().len() {
             return self.write_record(record);
         }
         let mut first = true;

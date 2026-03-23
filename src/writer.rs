@@ -983,31 +983,10 @@ impl<W: io::Write> Writer<W> {
         }
         let mut first = true;
         for field in record.iter() {
-            if !first {
-                self.buf.writable()[0] = self.core.get_delimiter();
-                self.buf.written(1);
-            }
+        
             first = false;
 
-            if !self.core.should_quote(field) {
-                self.buf.writable()[..field.len()].copy_from_slice(field);
-                self.buf.written(field.len());
-            } else {
-                self.buf.writable()[0] = self.core.get_quote();
-                self.buf.written(1);
-                let (res, nin, nout) = csv_core::quote(
-                    field,
-                    self.buf.writable(),
-                    self.core.get_quote(),
-                    self.core.get_escape(),
-                    self.core.get_double_quote(),
-                );
-                debug_assert!(res == WriteResult::InputEmpty);
-                debug_assert!(nin == field.len());
-                self.buf.written(nout);
-                self.buf.writable()[0] = self.core.get_quote();
-                self.buf.written(1);
-            }
+        
         }
         self.state.fields_written = record.len() as u64;
         self.write_terminator_into_buffer()

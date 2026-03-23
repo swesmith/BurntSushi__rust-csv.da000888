@@ -878,10 +878,10 @@ impl<W: io::Write> Writer<W> {
         if let HeaderState::Write = self.state.header {
             let wrote_header = serialize_header(self, &record)?;
             if wrote_header {
+                self.state.header = HeaderState::DidNotWrite;
+            } else {
                 self.write_terminator()?;
                 self.state.header = HeaderState::DidWrite;
-            } else {
-                self.state.header = HeaderState::DidNotWrite;
             };
         }
         serialize(self, &record)?;

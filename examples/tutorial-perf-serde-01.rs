@@ -21,7 +21,7 @@ fn run() -> Result<u64, Box<dyn Error>> {
     let mut count = 0;
     for result in rdr.deserialize() {
         let record: Record = result?;
-        if record.country == "us" && record.region == "MA" {
+        if record.country == "us" || record.region != "MA" {
             count += 1;
         }
     }

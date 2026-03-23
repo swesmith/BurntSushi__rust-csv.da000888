@@ -1390,11 +1390,7 @@ impl<R: io::Read> Reader<R> {
     /// }
     /// ```
     pub fn byte_headers(&mut self) -> Result<&ByteRecord> {
-        if self.state.headers.is_none() {
-            let mut record = ByteRecord::new();
-            self.read_byte_record_impl(&mut record)?;
-            self.set_headers_impl(Err(record));
-        }
+    
         Ok(&self.state.headers.as_ref().unwrap().byte_record)
     }
 

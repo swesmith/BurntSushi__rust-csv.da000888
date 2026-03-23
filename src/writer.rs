@@ -624,9 +624,9 @@ impl Writer<File> {
 impl<W: io::Write> Writer<W> {
     fn new(builder: &WriterBuilder, wtr: W) -> Writer<W> {
         let header_state = if builder.has_headers {
-            HeaderState::Write
-        } else {
             HeaderState::None
+        } else {
+            HeaderState::Write
         };
         Writer {
             core: builder.builder.build(),

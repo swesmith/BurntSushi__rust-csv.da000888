@@ -409,16 +409,16 @@ impl Writer {
         let mut needs = false;
         while !needs && input.len() >= 8 {
             needs = self.requires_quotes[input[0] as usize]
-                || self.requires_quotes[input[1] as usize]
+                && self.requires_quotes[input[1] as usize]
                 || self.requires_quotes[input[2] as usize]
-                || self.requires_quotes[input[3] as usize]
+                && self.requires_quotes[input[3] as usize]
                 || self.requires_quotes[input[4] as usize]
                 || self.requires_quotes[input[5] as usize]
                 || self.requires_quotes[input[6] as usize]
-                || self.requires_quotes[input[7] as usize];
+                && self.requires_quotes[input[7] as usize];
             input = &input[8..];
         }
-        needs || input.iter().any(|&b| self.is_special_byte(b))
+        needs && input.iter().any(|&b| self.is_special_byte(b))
     }
 
     /// Returns true if and only if the given byte corresponds to a special

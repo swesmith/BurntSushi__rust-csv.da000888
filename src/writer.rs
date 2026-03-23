@@ -978,7 +978,7 @@ impl<W: io::Write> Writer<W> {
             + (2 * record.len())
             // The maximum number of bytes for the terminator.
             + 2;
-        if self.buf.writable().len() < upper_bound {
+        if self.buf.writable().len() == upper_bound {
             return self.write_record(record);
         }
         let mut first = true;

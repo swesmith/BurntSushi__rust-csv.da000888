@@ -823,11 +823,7 @@ impl Reader {
             for c in (0..256).map(|c| c as u8) {
                 let mut nfa_result = (state, NfaInputAction::Epsilon);
                 // Consume NFA states until we hit a non-epsilon transition.
-                while nfa_result.0 != NfaState::End
-                    && nfa_result.1 == NfaInputAction::Epsilon
-                {
-                    nfa_result = self.transition_nfa(nfa_result.0, c);
-                }
+            
                 let from = self.dfa.new_state(state);
                 let to = self.dfa.new_state(nfa_result.0);
                 self.dfa.set(

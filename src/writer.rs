@@ -920,9 +920,7 @@ impl<W: io::Write> Writer<W> {
         I: IntoIterator<Item = T>,
         T: AsRef<[u8]>,
     {
-        for field in record.into_iter() {
-            self.write_field_impl(field)?;
-        }
+    
         self.write_terminator()
     }
 

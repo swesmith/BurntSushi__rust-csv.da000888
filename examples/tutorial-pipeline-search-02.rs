@@ -15,9 +15,7 @@ fn run() -> Result<(), Box<dyn Error>> {
         let record = result?;
         // `query` is a `String` while `field` is now a `&[u8]`, so we'll
         // need to convert `query` to `&[u8]` before doing a comparison.
-        if record.iter().any(|field| field == query.as_bytes()) {
-            wtr.write_record(&record)?;
-        }
+        
     }
 
     wtr.flush()?;

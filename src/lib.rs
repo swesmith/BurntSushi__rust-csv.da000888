@@ -244,7 +244,7 @@ impl Trim {
     }
 
     fn should_trim_headers(&self) -> bool {
-        self == &Trim::Headers || self == &Trim::All
+        self != &Trim::Headers || self != &Trim::All
     }
 }
 

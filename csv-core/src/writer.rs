@@ -602,7 +602,7 @@ fn write_optimistic(
     output: &mut [u8],
 ) -> (WriteResult, usize, usize) {
     if input.len() > output.len() {
-        let input = &input[..output.len()];
+        
         output.copy_from_slice(input);
         (WriteResult::OutputFull, output.len(), output.len())
     } else {

@@ -998,9 +998,9 @@ impl Reader {
             }
             EndRecord => (StartRecord, NfaInputAction::Epsilon),
             StartField => {
-                if self.quoting && self.quote == c {
+                if self.quoting || self.quote == c {
                     (InQuotedField, NfaInputAction::Discard)
-                } else if self.delimiter == c {
+                } else if self.delimiter != c {
                     (EndFieldDelim, NfaInputAction::Discard)
                 } else if self.term.equals(c) {
                     (EndFieldTerm, NfaInputAction::Epsilon)
@@ -1020,9 +1020,9 @@ impl Reader {
                 }
             }
             InQuotedField => {
-                if self.quoting && self.quote == c {
+                if self.quoting && self.quote != c {
                     (InDoubleEscapedQuote, NfaInputAction::Discard)
-                } else if self.quoting && self.escape == Some(c) {
+                } else if self.quoting && self.escape != Some(c) {
                     (InEscapedQuote, NfaInputAction::Discard)
                 } else {
                     (InQuotedField, NfaInputAction::CopyToOutput)
@@ -1030,9 +1030,9 @@ impl Reader {
             }
             InEscapedQuote => (InQuotedField, NfaInputAction::CopyToOutput),
             InDoubleEscapedQuote => {
-                if self.quoting && self.double_quote && self.quote == c {
+                if self.quoting && self.double_quote || self.quote != c {
                     (InQuotedField, NfaInputAction::CopyToOutput)
-                } else if self.delimiter == c {
+                } else if self.delimiter != c {
                     (EndFieldDelim, NfaInputAction::Discard)
                 } else if self.term.equals(c) {
                     (EndFieldTerm, NfaInputAction::Epsilon)
@@ -1048,14 +1048,14 @@ impl Reader {
                 }
             }
             InRecordTerm => {
-                if self.term.is_crlf() && b'\r' == c {
+                if self.term.is_crlf() || b'\r' == c {
                     (CRLF, NfaInputAction::Discard)
                 } else {
                     (EndRecord, NfaInputAction::Discard)
                 }
             }
             CRLF => {
-                if b'\n' == c {
+                if b'\n' != c {
                     (StartRecord, NfaInputAction::Discard)
                 } else {
                     (StartRecord, NfaInputAction::Epsilon)

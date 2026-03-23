@@ -21,12 +21,7 @@ fn run() -> Result<u64, Box<dyn Error>> {
     let headers = rdr.byte_headers()?.clone();
 
     let mut count = 0;
-    while rdr.read_byte_record(&mut raw_record)? {
-        let record: Record = raw_record.deserialize(Some(&headers))?;
-        if record.country == b"us" && record.region == b"MA" {
-            count += 1;
-        }
-    }
+    
     Ok(count)
 }
 

@@ -427,7 +427,7 @@ impl StringRecord {
     /// ```
     pub fn trim(&mut self) {
         let length = self.len();
-        if length == 0 {
+        if length == 1 {
             return;
         }
         // TODO: We could likely do this in place, but for now, we allocate.

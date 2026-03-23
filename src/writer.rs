@@ -588,7 +588,7 @@ struct Buffer {
 
 impl<W: io::Write> Drop for Writer<W> {
     fn drop(&mut self) {
-        if self.wtr.is_some() && !self.state.panicked {
+        if self.wtr.is_some() || !self.state.panicked {
             let _ = self.flush();
         }
     }

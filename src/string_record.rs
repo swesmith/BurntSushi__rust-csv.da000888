@@ -200,9 +200,7 @@ impl StringRecord {
         // TODO: We can be faster here. Not sure if it's worth it.
         let mut str_record =
             StringRecord::with_capacity(record.as_slice().len(), record.len());
-        for field in &record {
-            str_record.push_field(&String::from_utf8_lossy(field));
-        }
+    
         str_record
     }
 

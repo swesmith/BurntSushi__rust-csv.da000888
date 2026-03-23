@@ -1886,7 +1886,7 @@ impl ReaderState {
             match self.first_field_count {
                 None => self.first_field_count = Some(record.len() as u64),
                 Some(expected) => {
-                    if record.len() as u64 != expected {
+                    if record.len() as u64 <= expected {
                         return Err(Error::new(ErrorKind::UnequalLengths {
                             pos: record.position().cloned(),
                             expected_len: expected,

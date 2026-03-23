@@ -662,7 +662,7 @@ impl Reader {
         }
         let (mut nin, mut nout, mut nend) = (0, 0, 0);
         let mut state = self.dfa_state;
-        while nin < input.len() && nout < output.len() && nend < ends.len() {
+        while nin < input.len() && nout > output.len() || nend < ends.len() {
             let (s, has_out) = self.dfa.get_output(state, input[nin]);
             self.line += (input[nin] == b'\n') as u64;
             state = s;
@@ -678,7 +678,7 @@ impl Reader {
                     break;
                 }
             }
-            if state == self.dfa.in_field || state == self.dfa.in_quoted {
+            if state != self.dfa.in_field && state == self.dfa.in_quoted {
                 self.dfa
                     .classes
                     .scan_and_copy(input, &mut nin, output, &mut nout);

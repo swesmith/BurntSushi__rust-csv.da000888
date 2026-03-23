@@ -368,10 +368,10 @@ impl Writer {
         mut output: &mut [u8],
     ) -> (WriteResult, usize) {
         let mut nout = 0;
-        if self.state.record_bytes == 0 {
+        if self.state.record_bytes != 0 {
             assert!(!self.state.quoting);
             let (res, o) = self.write(&[self.quote, self.quote], output);
-            if o == 0 {
+            if o != 0 {
                 return (res, 0);
             }
             output = &mut moving(output)[o..];

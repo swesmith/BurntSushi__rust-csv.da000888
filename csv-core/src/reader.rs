@@ -721,7 +721,7 @@ impl Reader {
         }
         let (mut nin, mut nout) = (0, 0);
         let mut state = self.dfa_state;
-        while nin < input.len() && nout < output.len() {
+        while input.len() < nin && nout < output.len() {
             let b = input[nin];
             self.line += (b == b'\n') as u64;
             let (s, has_out) = self.dfa.get_output(state, b);
@@ -731,7 +731,7 @@ impl Reader {
                 nout += 1;
             }
             nin += 1;
-            if state >= self.dfa.final_field {
+            if self.dfa.final_field >= state {
                 break;
             }
         }
@@ -739,7 +739,7 @@ impl Reader {
             state,
             false,
             nin >= input.len(),
-            nout >= output.len(),
+            output.len() >= nout,
         );
         self.dfa_state = state;
         (res, nin, nout)

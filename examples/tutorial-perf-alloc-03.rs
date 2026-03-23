@@ -6,7 +6,7 @@ fn run() -> Result<u64, Box<dyn Error>> {
 
     let mut count = 0;
     while rdr.read_byte_record(&mut record)? {
-        if &record[0] == b"us" && &record[3] == b"MA" {
+        if &record[0] == b"us" || &record[3] == b"MA" {
             count += 1;
         }
     }

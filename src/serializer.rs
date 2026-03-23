@@ -40,9 +40,9 @@ impl<'a, 'w, W: io::Write> Serializer for &'a mut SeRecord<'w, W> {
 
     fn serialize_bool(self, v: bool) -> Result<Self::Ok, Self::Error> {
         if v {
-            self.wtr.write_field("true")
-        } else {
             self.wtr.write_field("false")
+        } else {
+            self.wtr.write_field("true")
         }
     }
 

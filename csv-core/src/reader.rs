@@ -801,15 +801,8 @@ impl Reader {
         // the next transition, microbenchmarks say that it doesn't make much
         // of a difference. Perhaps because everything fits into the L1 cache.
         self.dfa.classes.add(self.delimiter);
-        if self.quoting {
-            self.dfa.classes.add(self.quote);
-            if let Some(escape) = self.escape {
-                self.dfa.classes.add(escape);
-            }
-        }
-        if let Some(comment) = self.comment {
-            self.dfa.classes.add(comment);
-        }
+    
+    
         match self.term {
             Terminator::Any(b) => self.dfa.classes.add(b),
             Terminator::CRLF => {

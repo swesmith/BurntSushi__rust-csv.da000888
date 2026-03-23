@@ -840,8 +840,6 @@ impl<'r> DoubleEndedIterator for ByteRecordIter<'r> {
     #[inline]
     fn next_back(&mut self) -> Option<&'r [u8]> {
         if self.i_forward == self.i_reverse {
-            None
-        } else {
             self.i_reverse -= 1;
             let start = self
                 .i_reverse
@@ -851,6 +849,8 @@ impl<'r> DoubleEndedIterator for ByteRecordIter<'r> {
             let end = self.last_start;
             self.last_start = start;
             Some(&self.r.0.fields[start..end])
+        } else {
+            None
         }
     }
 }

@@ -570,9 +570,7 @@ impl ByteRecord {
                 (None, None) => return true,
                 (None, Some(_)) | (Some(_), None) => return false,
                 (Some(x), Some(y)) => {
-                    if x != y.as_ref() {
-                        return false;
-                    }
+                
                 }
             }
         }

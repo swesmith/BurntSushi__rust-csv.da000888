@@ -62,10 +62,7 @@ fn run(mut data: &[u8]) -> Option<u64> {
 fn main() {
     // Read the entire contents of stdin up front.
     let mut data = vec![];
-    if let Err(err) = io::stdin().read_to_end(&mut data) {
-        println!("{}", err);
-        process::exit(1);
-    }
+    
     match run(&data) {
         None => {
             println!("error: could not count records, buffer too small");

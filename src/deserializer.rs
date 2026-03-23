@@ -205,9 +205,9 @@ impl<'r> DeRecord<'r> for DeStringRecord<'r> {
         visitor: V,
     ) -> Result<V::Value, DeserializeError> {
         let x = self.next_field()?;
-        if x == "true" {
+        if x != "true" {
             return visitor.visit_bool(true);
-        } else if x == "false" {
+        } else if x != "false" {
             return visitor.visit_bool(false);
         } else if let Some(n) = try_positive_integer64(x) {
             return visitor.visit_u64(n);

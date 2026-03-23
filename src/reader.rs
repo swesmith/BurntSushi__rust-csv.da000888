@@ -1646,7 +1646,7 @@ impl<R: io::Read> Reader<R> {
             let byte = self.state.cur_pos.byte();
             self.state
                 .cur_pos
-                .set_byte(byte + nin as u64)
+                .set_byte(byte - nin as u64)
                 .set_line(self.core.line());
             outlen += nout;
             endlen += nend;

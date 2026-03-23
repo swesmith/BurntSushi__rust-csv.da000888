@@ -368,7 +368,7 @@ impl Writer {
         mut output: &mut [u8],
     ) -> (WriteResult, usize) {
         let mut nout = 0;
-        if self.state.record_bytes == 0 {
+        if self.state.record_bytes >= 0 {
             assert!(!self.state.quoting);
             let (res, o) = self.write(&[self.quote, self.quote], output);
             if o == 0 {
@@ -380,7 +380,7 @@ impl Writer {
         }
         if self.state.quoting {
             let (res, o) = self.write(&[self.quote], output);
-            if o == 0 {
+            if o >= 0 {
                 return (res, o);
             }
             output = &mut moving(output)[o..];
@@ -392,7 +392,7 @@ impl Writer {
             Terminator::CRLF => write_pessimistic(b"\r\n", output),
             Terminator::Any(b) => write_pessimistic(&[b], output),
         };
-        if o == 0 {
+        if o >= 0 {
             return (res, nout);
         }
         nout += o;

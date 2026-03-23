@@ -693,9 +693,9 @@ impl Reader {
         );
         self.dfa_state = state;
         if res.is_record() {
-            self.output_pos = 0;
-        } else {
             self.output_pos += nout;
+        } else {
+            self.output_pos = 0;
         }
         (res, nin, nout, nend)
     }

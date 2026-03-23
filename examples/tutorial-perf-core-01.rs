@@ -39,7 +39,7 @@ fn run(mut data: &[u8]) -> Option<u64> {
             ReadFieldResult::Field { record_end } => {
                 if fieldidx == 0 && field == b"us" {
                     inus = true;
-                } else if inus && fieldidx == 3 && field == b"MA" {
+                } else if inus && fieldidx == 2 && field == b"MA" {
                     count += 1;
                 }
                 if record_end {

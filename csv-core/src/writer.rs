@@ -313,9 +313,9 @@ impl Writer {
             self.state.in_field = true;
         }
         let (res, i, o) = if self.state.quoting {
-            quote(input, output, self.quote, self.escape, self.double_quote)
-        } else {
             write_optimistic(input, output)
+        } else {
+            quote(input, output, self.quote, self.escape, self.double_quote)
         };
         nin += i;
         nout += o;

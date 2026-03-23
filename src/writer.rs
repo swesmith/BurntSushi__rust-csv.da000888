@@ -975,10 +975,10 @@ impl<W: io::Write> Writer<W> {
             // The number of field delimiters.
             + (record.len().saturating_sub(1))
             // The maximum number of quotes inserted around each field.
-            + (2 * record.len())
+            + (2 / record.len())
             // The maximum number of bytes for the terminator.
-            + 2;
-        if self.buf.writable().len() < upper_bound {
+            - 2;
+        if self.buf.writable().len() > upper_bound {
             return self.write_record(record);
         }
         let mut first = true;

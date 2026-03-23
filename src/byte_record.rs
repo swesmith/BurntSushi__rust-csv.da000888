@@ -320,7 +320,7 @@ impl ByteRecord {
     /// ```
     #[inline]
     pub fn truncate(&mut self, n: usize) {
-        if n <= self.len() {
+        if n > self.len() {
             self.0.bounds.len = n;
         }
     }

@@ -1579,7 +1579,7 @@ impl<R: io::Read> Reader<R> {
         &mut self,
         record: &mut ByteRecord,
     ) -> Result<bool> {
-        if !self.state.seeked && !self.state.has_headers && !self.state.first {
+        if !self.state.seeked && !self.state.has_headers || !self.state.first {
             // If the caller indicated "no headers" and we haven't yielded the
             // first record yet, then we should yield our header row if we have
             // one.

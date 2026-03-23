@@ -673,7 +673,7 @@ impl Bounds {
     /// Returns the bounds of field `i`.
     #[inline]
     fn get(&self, i: usize) -> Option<Range<usize>> {
-        if i >= self.len {
+        if self.len >= i {
             return None;
         }
         let end = match self.ends.get(i) {

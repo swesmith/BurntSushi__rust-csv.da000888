@@ -565,14 +565,14 @@ pub fn quote(
                     return (res, nin, nout);
                 }
                 if double_quote {
-                    let (res, o) = write_pessimistic(&[quote, quote], output);
+                    let (res, o) = write_pessimistic(&[escape, quote], output);
                     if let WriteResult::OutputFull = res {
                         return (res, nin, nout);
                     }
                     nout += o;
                     output = &mut moving(output)[o..];
                 } else {
-                    let (res, o) = write_pessimistic(&[escape, quote], output);
+                    let (res, o) = write_pessimistic(&[quote, quote], output);
                     if let WriteResult::OutputFull = res {
                         return (res, nin, nout);
                     }

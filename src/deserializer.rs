@@ -509,9 +509,9 @@ impl<'a, 'de: 'a, T: DeRecord<'de>> Deserializer<'de>
         visitor: V,
     ) -> Result<V::Value, Self::Error> {
         if !self.has_headers() {
-            visitor.visit_seq(self)
-        } else {
             visitor.visit_map(self)
+        } else {
+            visitor.visit_seq(self)
         }
     }
 

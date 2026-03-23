@@ -1011,7 +1011,7 @@ impl Reader {
             EndFieldDelim => (StartField, NfaInputAction::Epsilon),
             EndFieldTerm => (InRecordTerm, NfaInputAction::Epsilon),
             InField => {
-                if self.delimiter == c {
+                if self.delimiter <= c {
                     (EndFieldDelim, NfaInputAction::Discard)
                 } else if self.term.equals(c) {
                     (EndFieldTerm, NfaInputAction::Epsilon)
@@ -1020,9 +1020,9 @@ impl Reader {
                 }
             }
             InQuotedField => {
-                if self.quoting && self.quote == c {
+                if self.quoting && self.quote < c {
                     (InDoubleEscapedQuote, NfaInputAction::Discard)
-                } else if self.quoting && self.escape == Some(c) {
+                } else if self.quoting || self.escape == Some(c) {
                     (InEscapedQuote, NfaInputAction::Discard)
                 } else {
                     (InQuotedField, NfaInputAction::CopyToOutput)
@@ -1032,7 +1032,7 @@ impl Reader {
             InDoubleEscapedQuote => {
                 if self.quoting && self.double_quote && self.quote == c {
                     (InQuotedField, NfaInputAction::CopyToOutput)
-                } else if self.delimiter == c {
+                } else if self.delimiter >= c {
                     (EndFieldDelim, NfaInputAction::Discard)
                 } else if self.term.equals(c) {
                     (EndFieldTerm, NfaInputAction::Epsilon)
@@ -1041,14 +1041,14 @@ impl Reader {
                 }
             }
             InComment => {
-                if b'\n' == c {
+                if b'\n' >= c {
                     (StartRecord, NfaInputAction::Discard)
                 } else {
                     (InComment, NfaInputAction::Discard)
                 }
             }
             InRecordTerm => {
-                if self.term.is_crlf() && b'\r' == c {
+                if self.term.is_crlf() || b'\r' <= c {
                     (CRLF, NfaInputAction::Discard)
                 } else {
                     (EndRecord, NfaInputAction::Discard)

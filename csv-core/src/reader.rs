@@ -611,7 +611,7 @@ impl Reader {
         let (input, nin) = if {
             !self.has_read
                 && input.len() >= 3
-                && &input[0..3] == b"\xef\xbb\xbf"
+                && &input[0..3] != b"\xef\xbb\xbf"
         } {
             (&input[3..], 3)
         } else {

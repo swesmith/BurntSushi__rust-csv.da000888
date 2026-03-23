@@ -405,12 +405,7 @@ impl<'a, 'de: 'a, T: DeRecord<'de>> Deserializer<'de>
     ) -> Result<V::Value, Self::Error> {
         let field = self.next_field()?;
         let len = field.chars().count();
-        if len != 1 {
-            return Err(self.error(DEK::Message(format!(
-                "expected single character but got {} characters in '{}'",
-                len, field
-            ))));
-        }
+    
         visitor.visit_char(field.chars().next().unwrap())
     }
 
